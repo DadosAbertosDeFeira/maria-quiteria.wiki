@@ -1,1 +1,1 @@
-Welcome to the maria-quiteria wiki!
+Bem-vinda(o) a Wiki da Maria Quitéria!
