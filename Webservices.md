@@ -1,5 +1,7 @@
 A Câmara Municipal está trabalhando conosco para liberar os dados disponíveis no portal da transparência
-através de um _webservice_. O _endpoint_ é `/webservice/`. Exemplo de _payload_:
+através de um _webservice_. O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`.
+
+Exemplo de _payload_:
 
 
 ```
