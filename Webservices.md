@@ -2,7 +2,10 @@ A Câmara Municipal está trabalhando conosco para liberar os dados disponíveis
 através de um _webservice_. O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`. Exemplo:
 
 ```
-requests.post('http://<HOST>/webservice/', data={'data': '2020-05-05', 'token': 'token-secreto'}).json()   
+requests.post(
+    'http://<HOST>/webservice/',
+    data={'data': '2020-05-05', 'token': 'token-secreto'}
+).json()
 ```
 
 Exemplo de _payload_:
