@@ -1,3 +1,5 @@
+# Câmara Municipal de Feira de Santana
+
 A Câmara Municipal está trabalhando conosco para liberar os dados disponíveis no portal da transparência
 através de um _webservice_. O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`. Exemplo:
 
@@ -33,3 +35,10 @@ Exemplo de _payload_:
 	'exclusoesDespesa': []
 }
 ```
+
+### Mensagens de erro
+
+- Método não suportado.
+- A data informada é menor do que a data limite.
+- Os parâmetros enviados são inválidos.
+- Já existe uma requisição em andamento.
