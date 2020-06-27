@@ -7,7 +7,7 @@ através de um _webservice_. O _endpoint_ é `/webservice/`. Para comunicação,
 requests.post(
     'http://<HOST>/webservice/',
     data={'data': '2020-05-05', 'token': 'token-secreto'},
-    headers={'User-Agent": "Maria Quitéria'},
+    headers={'User-Agent': 'Maria Quitéria'},
 ).json()
 ```
 
