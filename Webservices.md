@@ -1,7 +1,35 @@
 # Câmara Municipal de Feira de Santana
 
 A Câmara Municipal está trabalhando conosco para liberar os dados disponíveis no portal da transparência
-através de um _webservice_. O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`. Exemplo:
+através de um _webservice_. Antes de acessá-lo, precisamos importar os dados históricos e então começar a
+consumir do serviço disponibilizado.
+
+Fizemos um compromisso de acessar o _webservice_ apenas uma vez por dia para evitar sobrecarga nos servidores
+do município.
+
+## Importação dos dados históricos
+
+A Câmara Municipal disponibilizou os dados de seu banco de dados através de arquivos CSV.
+Os seguintes comandos limpam as informações e salvam no nosso banco de dados:
+
+```
+./manage.py import citycouncil_expenses /home/maria/Dados/despesas.csv
+./manage.py import citycouncil_contracts /home/maria/Dados/contratos.csv
+./manage.py import citycouncil_bids /home/maria/dados/licitacoes.csv  
+./manage.py import citycouncil_revenue /home/maria/receitas.csv
+./manage.py import citycouncil_contract_files /home/maria/arquivo-contratos.csv
+./manage.py import citycouncil_bid_files /home/maria/arquivo-licitacoes.csv
+```
+
+Para apagar todos os dados de uma tabela antes da importação basta adicionar o parâmetro
+`--drop-all` ao comando.
+
+Importante: os comandos relacionados a arquivo devem ser executados por último; dessa forma,
+poderão ser conectados aos seus respectivos objetos corretamente.
+
+## Webservice
+
+O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`. Exemplo:
 
 ```
 requests.post(
