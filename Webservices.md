@@ -65,6 +65,18 @@ Exemplo de _payload_:
 }
 ```
 
+A sincronização pode ser executada através do comando:
+
+```
+python manage.py citycouncil_sync
+```
+
+O comando acima vai sempre pegar a data de ontem. Para passar uma data específica:
+
+```
+python manage.py citycouncil_sync --date 2020-10-05
+```
+
 ### Mensagens de erro
 
 - Método não suportado.
