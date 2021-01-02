@@ -1,5 +1,6 @@
 Bem-vinda(o) a Wiki da Maria Quitéria!
 
-* [Monitoramento](Monitoramento)
+* [API](API)
 * [Infraestrutura](Infraestrutura)
-* [Webservices](Webservices)
+* [Monitoramento](Monitoramento)
+* [Integração com terceiros](Integração-com-terceiros)
