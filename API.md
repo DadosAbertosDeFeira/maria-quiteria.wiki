@@ -81,8 +81,8 @@ Caso tudo esteja ok, você vai ver na resposta um `{}`. Se não, uma resposta co
 
 Foram disponibilizadas variáveis de ambiente para setar o tempo de vida dos tokens. São elas:
 
-* ACCESS_TOKEN_LIFETIME_IN_MINUTES (por padrão 24 horas)
-* REFRESH_TOKEN_LIFETIME_IN_MINUTES (por padrão 24 horas)
+* `ACCESS_TOKEN_LIFETIME_IN_MINUTES` (por padrão 24 horas)
+* `REFRESH_TOKEN_LIFETIME_IN_MINUTES` (por padrão 24 horas)
 
 ## Endpoints
 
