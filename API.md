@@ -1,4 +1,4 @@
-Informações sobre a nossa API, disponível em `/api`.
+Essa página traz informações sobre a nossa API, disponível em `/api`.
 Exceto pelo _health check_, para acesso é necessário um token.
 
 Infelizmente não podemos abrir a nossa API por hora, devido a restrições
@@ -7,7 +7,44 @@ para o projeto: [dadosabertosdefeira@gmail.com](mailto:dadosabertosdefeira+githu
 
 ## Autenticação
 
-Em desenvolvimento.
+A autenticação é feita através de um token. Três endpoints estão disponíveis para o fluxo de autenticação:
+
+* `api/token/`
+* `api/token/refresh/`
+* `api/token/verify/`
+
+### Obtendo um token
+
+Para obter um token é necessário ter um usuário na administração dessa aplicação.
+Você pode criar um através do comando `make createsuperuser` e então usar as credenciais para solicitar um token:
+
+```
+curl -i -H "Content-Type: application/json" -X POST -d '{ "username": "nome_do_usuario", "password": "senha_do_usuario" }' http://localhost:8000/api/token/
+```
+
+A resposta deve ser algo parecido com isso:
+
+```
+{
+    "refresh": "xxx",
+    "access": "yyy"
+}
+```
+
+Utilize o valor retornado em `access` como cabeçalho de autenticação na próxima requisição, como no exemplo abaixo:
+
+```
+curl -i -H "Content-Type: application/json" -H "Authorization: Bearer yyy" http://localhost:8000/api/
+```
+
+Por padrão todas as rotas criadas na API só poderão ser acessadas com autenticação, apenas o _health check_ tem acesso público.
+
+### Configurações
+
+Foram disponibilizadas variáveis de ambiente para setar o tempo de vida dos tokens. São elas:
+
+* ACCESS_TOKEN_LIFETIME_IN_MINUTES (por padrão 24 horas)
+* REFRESH_TOKEN_LIFETIME_IN_MINUTES (por padrão 24 horas)
 
 ## Endpoints
 
