@@ -19,7 +19,10 @@ Para obter um token é necessário ter um usuário na administração dessa apli
 Você pode criar um através do comando `make createsuperuser` e então usar as credenciais para solicitar um token:
 
 ```
-curl -i -H "Content-Type: application/json" -X POST -d '{ "username": "nome_do_usuario", "password": "senha_do_usuario" }' http://localhost:8000/api/token/
+curl -i  \
+    -H "Content-Type: application/json"
+    -X POST \
+    -d '{ "username": "nome_do_usuario", "password": "senha_do_usuario" }' http://localhost:8000/api/token/
 ```
 
 A resposta deve ser algo parecido com isso:
@@ -38,6 +41,22 @@ curl -i -H "Content-Type: application/json" -H "Authorization: Bearer yyy" http:
 ```
 
 Por padrão todas as rotas criadas na API só poderão ser acessadas com autenticação, apenas o _health check_ tem acesso público.
+
+### Atualizando o token
+
+```
+curl \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"refresh":"xxx"}' \
+  http://localhost:8000/api/token/refresh/
+```
+
+O retorno é algo como:
+
+```
+{"access":"eee"}
+```
 
 ### Configurações
 
