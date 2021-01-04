@@ -19,8 +19,8 @@ Para obter um token é necessário ter um usuário na administração dessa apli
 Você pode criar um através do comando `make createsuperuser` e então usar as credenciais para solicitar um token:
 
 ```
-curl -i  \
-    -H "Content-Type: application/json"
+curl -i \
+    -H "Content-Type: application/json" \
     -X POST \
     -d '{ "username": "nome_do_usuario", "password": "senha_do_usuario" }' http://localhost:8000/api/token/
 ```
@@ -44,6 +44,8 @@ Por padrão todas as rotas criadas na API só poderão ser acessadas com autenti
 
 ### Atualizando o token
 
+Para atualizar um token, use o valor do campo `refresh` obtido no passo anterior.
+
 ```
 curl \
   -X POST \
@@ -55,7 +57,24 @@ curl \
 O retorno é algo como:
 
 ```
-{"access":"eee"}
+{"access": "eee"}
+```
+
+### Verificando o token
+
+Você pode checar se o token está ok antes de atualizá-lo:
+
+```
+curl \
+    -H "Content-Type: application/json" \
+    -X POST \
+    -d '{"token": "eee"}' http://localhost:8000/api/token/verify/
+```
+
+Caso tudo esteja ok, você vai ver na resposta um `{}`. Se não, uma resposta como essa:
+
+```
+{"detail":"Token is invalid or expired","code":"token_not_valid"}
 ```
 
 ### Configurações
