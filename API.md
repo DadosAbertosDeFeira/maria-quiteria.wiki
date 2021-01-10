@@ -86,4 +86,18 @@ Foram disponibilizadas variáveis de ambiente para setar o tempo de vida dos tok
 
 ## Endpoints
 
-Em desenvolvimento.
+Todos os endpoints estão sob `api/`. Os resultados são paginados (50 itens por página).
+Exemplo de _payload_:
+
+```
+{
+    "count": 249,
+    "next": "http://localhost:8000/api/city-council/agenda/?page=2",
+    "previous": null,
+    "results": [...]
+}
+```
+
+| Endpoint | Propósito | Método | Parâmetros |
+| -------- | -------- | -------- | -------- |
+| [`city-council/agenda`](http://localhost:8000/api/) | Agenda das sessões da Câmara de Vereadores | `GET` | `query` (buscará na descrição das agendas), `start_date`, `end_date` |
