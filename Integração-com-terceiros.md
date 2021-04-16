@@ -16,7 +16,7 @@ Os seguintes comandos limpam as informações e salvam no nosso banco de dados:
 ./manage.py import citycouncil_expenses /home/maria/Dados/despesas.csv
 ./manage.py import citycouncil_contracts /home/maria/Dados/contratos.csv
 ./manage.py import citycouncil_bids /home/maria/dados/licitacoes.csv  
-./manage.py import citycouncil_revenue /home/maria/receitas.csv
+./manage.py import citycouncil_revenues /home/maria/receitas.csv
 ./manage.py import citycouncil_contract_files /home/maria/arquivo-contratos.csv
 ./manage.py import citycouncil_bid_files /home/maria/arquivo-licitacoes.csv
 ```
