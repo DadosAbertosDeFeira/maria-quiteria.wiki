@@ -29,12 +29,13 @@ poderão ser conectados aos seus respectivos objetos corretamente.
 
 ## Webservice
 
-O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `POST` com `data` (`aaaa-mm-dd`) e `token`. Exemplo:
+O _endpoint_ é `/webservice/`. Para comunicação, devemos enviar uma requisição `GET` com `data` (`aaaa-mm-dd`) e `token`
+como parâmetros. Exemplo:
 
 ```
-requests.post(
+requests.get(
     'http://<HOST>/webservice/',
-    data={'data': '2020-05-05', 'token': 'token-secreto'},
+    params={'data': '2020-05-05', 'token': 'token-secreto'},
     headers={'User-Agent': 'Maria Quitéria'},
 ).json()
 ```
