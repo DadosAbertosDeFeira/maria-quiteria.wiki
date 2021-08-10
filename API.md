@@ -102,5 +102,6 @@ Exemplo de _payload_:
 | -------- | -------- | -------- | -------- |
 | [`city-council/agenda`](http://localhost:8000/api/city-council/agenda) | Agenda das sessões da Câmara de Vereadores | `GET` | `query` (buscará na descrição das agendas), `start_date`, `end_date` |
 | [`city-council/attendance-list`](http://localhost:8000/api/city-council/attendance-list) | Assiduidade dos vereadores | `GET` | `query` (buscará na nos nomes dos vereadores), `start_date`, `end_date` |
+| [`gazettes`](http://localhost:8000/api/gazettes) | Diário Oficial (do executivo e do legislativo) | `GET` | |
 
 As buscas textuais não fazem distinção entre maiúsculas e minúsculas.
